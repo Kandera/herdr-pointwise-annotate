@@ -9,10 +9,10 @@ import { run, props, closeOverlay, openOverlay, theme, keys, window, terminals, 
 
 // ANNOTATE: added to this copy of Herdr's shipped "menu" (Apache-2.0). Adds
 // "Annotate" / "Anmerkung" for selected terminal text: the quote goes to the
-// "annotate" mod's window. Every addition is marked ANNOTATE so it can be
+// "pointwise-annotate" mod's window. Every addition is marked ANNOTATE so it can be
 // carried over to a newer copy of "menu".
-const KEY = "annotate";
-const LANG = "annotate-lang";
+const KEY = "pointwise-annotate";
+const LANG = "pointwise-annotate-lang";
 const MAX = 20;
 
 // ANNOTATE: German when the system UI language is German, else English.
@@ -117,7 +117,7 @@ function addAnnotation(terminal) {
     setShared(KEY, { terminal, items: [...list.items, { id, quote: text }], focus: id });
     run("terminal.clear_selection", { terminal });
   }
-  openOverlay({ mod: "annotate", kind: "window", key: "annotate", keep: true, width: 560, height: 520 });
+  openOverlay({ mod: "pointwise-annotate", kind: "window", key: "pointwise-annotate", keep: true, width: 560, height: 520 });
 }
 
 // Where a space is now: its first terminal's live folder, else where it was made.
@@ -150,7 +150,7 @@ function items(p, git) {
       const inTab = panes().some((pane) => pane.pane === tg.pane);
       return [
         // ANNOTATE: only with a Herdr selection (Shift+drag in programs that take the mouse).
-        ...(term && selectionOf(term.address) ? [[tr().item, "annotate", { terminal: term.address }]] : []),
+        ...(term && selectionOf(term.address) ? [[tr().item, "pointwise-annotate", { terminal: term.address }]] : []),
         ...(inTab
           ? [
               ["Rename", "pane.rename", { pane: tg.pane }],
@@ -196,7 +196,7 @@ function items(p, git) {
 }
 
 function menuIcon(command, args) {
-  const name = command.endsWith(".close") ? "x" : command.endsWith(".rename") ? "square-pen" : command.endsWith(".new") ? "plus" : command === "worktree" ? "git-branch" : command === "annotate" ? "square-pen" : command === "app.help" ? "terminal" : command === "app.theme" ? "settings" : command === "pane.split" ? (args?.direction === "down" ? "panel-bottom" : "panel-right") : command === "pane.zoom" ? "square" : "terminal";
+  const name = command.endsWith(".close") ? "x" : command.endsWith(".rename") ? "square-pen" : command.endsWith(".new") ? "plus" : command === "worktree" ? "git-branch" : command === "pointwise-annotate" ? "square-pen" : command === "app.help" ? "terminal" : command === "app.theme" ? "settings" : command === "pane.split" ? (args?.direction === "down" ? "panel-bottom" : "panel-right") : command === "pane.zoom" ? "square" : "terminal";
   return `mods/workspace-chrome/${name}.svg`;
 }
 
@@ -280,7 +280,7 @@ export default class Menu extends View {
     const it = items(props(), this.git)[i];
     if (!it) return;
     closeOverlay(props()?.overlay);
-    if (it[1] === "annotate") addAnnotation(it[2].terminal); // ANNOTATE
+    if (it[1] === "pointwise-annotate") addAnnotation(it[2].terminal); // ANNOTATE
     else if (it[1] === "worktree") openOverlay({ mod: "worktree", kind: "dialog", ...(it[2].action === "open" ? { width: 560, height: 480 } : { width: 440, height: 260 }), props: it[2] });
     else run(it[1], it[2]);
   }

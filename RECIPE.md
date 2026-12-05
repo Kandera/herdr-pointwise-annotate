@@ -1,13 +1,13 @@
-# Annotate
+# Pointwise Annotate
 
 Select text in a terminal, right-click and pick **Annotate** (German systems: **Anmerkung**). A window collects every quote with a note field below it. **Send** delivers all quotes and notes as one message to the agent in that terminal. It is made for answering an agent point by point: mark three of its proposals, write what you think of each, send once.
 
-![Annotate](preview.png)
+![Pointwise Annotate](preview.png)
 
 ## What you see
 
 - **Terminal right-click menu:** Herdr's usual menu with one more pane item, *Annotate* (pen icon `square-pen`), shown only while the clicked terminal has a Herdr text selection.
-- **Annotate window:** a floating window (`openOverlay` kind `window`, key `annotate`, 560×520 px, kept across restarts) on the theme's `popover` background.
+- **Annotate window:** a floating window (`openOverlay` kind `window`, key `pointwise-annotate`, 560×520 px, kept across restarts) on the theme's `popover` background.
   - Header, 36 px: pen icon, `Annotations → <terminal name>`, × to close.
   - List, scrolling: numbered entries. Each entry is the quote (12 px, `muted`, 2 px `accent` left border, × to remove it) and below it an auto-growing textarea (2–8 rows, `border`, `accent` border while focused).
   - Footer, 48 px: the count (`2 quotes`), *Discard* and *Send* (primary, `solid`).
@@ -36,9 +36,9 @@ Select text in a terminal, right-click and pick **Annotate** (German systems: **
 
 ## Built from
 
-- `mods/menu-annotate`: a clone of the shipped `menu` (herdr-app 0.1.20, `herdr-app do mod.clone --name menu --as menu-annotate`). Additions are marked `ANNOTATE`: texts in both languages, `detectLang()`, `selectionText()`, `selectionOf()`, `addAnnotation()`, the pane item, its icon and its branch in `choose`. Activated by `"terminal_menu": "menu-annotate"` on the layout root.
-- `mods/annotate`: the window, `place: "none"`.
-- Shared state (`shared`/`setShared`): `annotate` = `{ terminal, items: [{ id, quote }], focus }`, `annotate-notes` = `{ [id]: text }`, `annotate-lang` = `"en" | "de"`.
+- `mods/menu-pointwise-annotate`: a clone of the shipped `menu` (herdr-app 0.1.20, `herdr-app do mod.clone --name menu --as menu-pointwise-annotate`). Additions are marked `ANNOTATE`: texts in both languages, `detectLang()`, `selectionText()`, `selectionOf()`, `addAnnotation()`, the pane item, its icon and its branch in `choose`. Activated by `"terminal_menu": "menu-pointwise-annotate"` on the layout root.
+- `mods/pointwise-annotate`: the window, `place: "none"`.
+- Shared state (`shared`/`setShared`): `pointwise-annotate` = `{ terminal, items: [{ id, quote }], focus }`, `pointwise-annotate-notes` = `{ [id]: text }`, `pointwise-annotate-lang` = `"en" | "de"`.
 - herdr functions: `terminals`, `focused`, `terminalRows`, `run("terminal.clear_selection")`, `openOverlay`, `closeOverlay`, `notify`, `hc`, `exec`, `window().platform`, `theme`.
 - Programs: `hc send` (the message), and once per run for the language: `reg query HKCU\Control Panel\Desktop /v PreferredUILanguages` (Windows, fallback `International\LocaleName`), `defaults read -g AppleLanguages` (macOS), `$LANGUAGE`/`$LC_ALL`/`$LC_MESSAGES`/`$LANG` (Linux).
 - Icons from the shipped `workspace-chrome` mod (`square-pen.svg`, `x.svg`).
@@ -51,7 +51,7 @@ Select text in a terminal, right-click and pick **Annotate** (German systems: **
 - Reopening the window with the same key replaces it and runs `init` again; that is where the new quote's field is focused.
 - There is no `Intl` and no `navigator` in the runtime, so the language comes from the system via `exec`.
 - The message goes to `hc send` as one argument: on Windows a command line holds about 32,000 characters, so very long selections fail to send (error toast, nothing lost).
-- `menu-annotate` is a copy: it doesn't follow later changes to Herdr's `menu`. Carry the `ANNOTATE` blocks over to a fresh clone when needed.
+- `menu-pointwise-annotate` is a copy: it doesn't follow later changes to Herdr's `menu`. Carry the `ANNOTATE` blocks over to a fresh clone when needed.
 
 ## Done when
 
@@ -60,4 +60,4 @@ Select text in a terminal, right-click and pick **Annotate** (German systems: **
 - Text typed into note 1 is still there after adding quote 2.
 - *Send* delivers one message with both quotes as `>` blocks and their notes below; the window closes.
 - On a German system the item reads *Anmerkung* and the window *Anmerkungen*; elsewhere *Annotate* / *Annotations*.
-- `herdr-app check mods/annotate` and `herdr-app check mods/menu-annotate` pass.
+- `herdr-app check mods/pointwise-annotate` and `herdr-app check mods/menu-pointwise-annotate` pass.

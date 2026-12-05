@@ -1,18 +1,18 @@
-// Annotate: quotes selected in one terminal (collected by the "Annotate" item of
-// the "menu-annotate" right-click menu), each with a note, sent as one message to
+// Pointwise Annotate: quotes selected in one terminal (collected by the "Annotate" item of
+// the "menu-pointwise-annotate" right-click menu), each with a note, sent as one message to
 // the program in that terminal (hc send). Runs as a window (openOverlay kind "window").
 //
-// Shared state: shared("annotate") = { terminal, items: [{ id, quote }], focus? },
-// notes in shared("annotate-notes") = { [id]: text }, language in shared("annotate-lang").
+// Shared state: shared("pointwise-annotate") = { terminal, items: [{ id, quote }], focus? },
+// notes in shared("pointwise-annotate-notes") = { [id]: text }, language in shared("pointwise-annotate-lang").
 
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, TextareaState, Textarea } from "gpui-base";
 import { props, closeOverlay, theme, terminals, shared, setShared, hc, notify } from "herdr";
 
-const KEY = "annotate";
+const KEY = "pointwise-annotate";
 const MAX = 20;
 
-// German when the system UI language is German (detected by menu-annotate), else English.
+// German when the system UI language is German (detected by menu-pointwise-annotate), else English.
 const TEXT = {
   en: {
     title: "Annotations",
@@ -42,7 +42,7 @@ const TEXT = {
   },
 };
 function tr() {
-  return TEXT[shared("annotate-lang")] ?? TEXT.en;
+  return TEXT[shared("pointwise-annotate-lang")] ?? TEXT.en;
 }
 
 function current() {
@@ -52,7 +52,7 @@ function current() {
 
 // Notes live in shared state too: localStorage is per window instance, and the menu
 // reopens (replaces) the window for every new item.
-const NOTES = "annotate-notes";
+const NOTES = "pointwise-annotate-notes";
 function getNote(id) {
   return (shared(NOTES) ?? {})[id] ?? "";
 }

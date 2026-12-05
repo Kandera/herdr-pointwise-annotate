@@ -1,8 +1,8 @@
-# herdr-annotate
+# herdr-pointwise-annotate
 
-A mod for the [Herdr](https://herdr.dev) desktop app: select text in a terminal, right-click → **Annotate**, write a note to each quote, and send everything to the agent in that terminal as one message.
+Pointwise Annotate, a mod for the [Herdr](https://herdr.dev) desktop app: select text in a terminal, right-click → **Annotate**, write a note to each quote, and send everything to the agent in that terminal as one message.
 
-![Annotate](preview.png)
+![Pointwise Annotate](preview.png)
 
 English, or German (*Anmerkung*) when your system UI language is German.
 
@@ -12,13 +12,13 @@ Ask your agent in Herdr to add the mod from this repository. It follows Herdr's 
 
 By hand:
 
-1. Copy `mods/annotate` and `mods/menu-annotate` into `~/.config/herdr-app/mods/`.
+1. Copy `mods/pointwise-annotate` and `mods/menu-pointwise-annotate` into `~/.config/herdr-app/mods/`.
 2. In the layout you use (`~/.config/herdr-app/layouts/<name>.json`), add to the root object:
    ```json
-   "terminal_menu": "menu-annotate"
+   "terminal_menu": "menu-pointwise-annotate"
    ```
    For a shipped layout, clone it first (`herdr-app do layout.clone ...`) and edit the clone.
-3. `herdr-app check ~/.config/herdr-app/mods/annotate` and `.../menu-annotate`.
+3. `herdr-app check ~/.config/herdr-app/mods/pointwise-annotate` and `.../menu-pointwise-annotate`.
 
 To remove it, delete the `terminal_menu` line and both folders.
 
@@ -35,4 +35,4 @@ To remove it, delete the `terminal_menu` line and both folders.
 
 ## License
 
-Apache-2.0. `mods/menu-annotate` is a modified copy of the `menu` mod shipped with Herdr (Apache-2.0); see `NOTICE`.
+Apache-2.0. `mods/menu-pointwise-annotate` is a modified copy of the `menu` mod shipped with Herdr (Apache-2.0); see `NOTICE`.
